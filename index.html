@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: blob:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com"
+    />
+    <title>MENDEZ</title>
+    <link rel="stylesheet" href="tv.css" />
+  </head>
+  <body>
+    <div id="photo"></div>
+    <main>
+      <header>
+        <b
+          ><svg width="3em" height="1.4em" viewBox="0 0 60 28">
+            <path
+              d="M2 26L18 3L34 26M26 15L36 3L53 26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+            />
+          </svg>
+          MENDEZ</b
+        >
+        <div id="weather"></div>
+      </header>
+      <div id="clock"></div>
+      <div id="date"></div>
+      <section>
+        <nav></nav>
+        <div id="caption"></div>
+        <div id="items">
+          MENDEZ · Loading / Cargando…<br />If this stays visible, reopen
+          TizenBrew. / Si continúa, vuelve a abrir TizenBrew.
+        </div>
+        <footer></footer>
+      </section>
+      <aside role="status"></aside>
+    </main>
+    <script src="tv.js"></script>
+  </body>
+</html>

@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101b28;
+  color: white;
+  font:
+    1.65vw Arial,
+    sans-serif;
+  overflow: hidden;
+}
+#photo,
+main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+#photo {
+  background: center/cover no-repeat;
+}
+main {
+  padding: 6vh 5.5vw;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 15, 30, 0.58),
+    rgba(6, 15, 30, 0.08) 37%,
+    rgba(6, 15, 30, 0.8) 61%,
+    #06101e 96%
+  );
+}
+header,
+footer,
+nav,
+#caption {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+#caption {
+  justify-content: space-between;
+}
+b {
+  letter-spacing: 0.35em;
+  font-size: 1.55vw;
+}
+svg {
+  vertical-align: middle;
+}
+#clock {
+  font-size: 7vw;
+  letter-spacing: -0.05em;
+  margin-top: 5vh;
+}
+#date,
+#clock,
+header {
+  text-shadow: 0 2px 12px #111;
+}
+section {
+  position: absolute;
+  left: 5.5vw;
+  right: 5.5vw;
+  bottom: 5vh;
+}
+button,
+input {
+  font: inherit;
+  border: 0;
+  outline: none;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  transition: transform 0.14s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+nav button {
+  padding: 1vh 1.25vw;
+  margin-right: 0.65vw;
+  border-radius: 4vw;
+  color: #dfe6ec;
+}
+nav .current {
+  box-shadow: inset 0 -3px #93e6ee;
+  color: white;
+}
+nav button:focus,
+#items .row:focus {
+  background: white;
+  color: #081623;
+}
+#caption {
+  margin: 2vh 0;
+  font-size: 1.45vw;
+  color: #d7e5f1;
+}
+#items {
+  display: flex;
+  flex-wrap: wrap;
+  height: 20vh;
+  align-content: flex-start;
+  margin: 0 -0.72vw;
+}
+.tile,
+.row {
+  margin: 1vh 0.72vw;
+  border-radius: 1.3vw;
+  background: #263950;
+}
+.tile {
+  width: 16.64vw;
+  height: 17vh;
+  font-size: 1.5vw;
+  background: linear-gradient(125deg, #304864, #182536);
+}
+.tile:nth-child(2n) {
+  background: linear-gradient(135deg, #435069, #24253e);
+}
+.tile:nth-child(3n) {
+  background: linear-gradient(120deg, #23525d, #102a38);
+}
+.tile div,
+.tile img {
+  height: 9vh;
+  line-height: 9vh;
+  font-size: 3.4vw;
+  margin: 0 auto 1vh;
+  display: block;
+  max-width: 90%;
+  object-fit: contain;
+}
+.tile:focus,
+.row:focus,
+input:focus {
+  box-shadow: 0 0 0 0.25vw white;
+  transform: scale(1.045);
+}
+footer {
+  margin-top: 2vh;
+  font-size: 1.35vw;
+  color: #cad6e6;
+}
+.deep #items {
+  height: 40vh;
+}
+.deep #clock,
+.deep #date {
+  display: none;
+}
+.deep main {
+  background: rgba(6, 13, 26, 0.79);
+}
+.row,
+input {
+  width: 43.75vw;
+  height: 8vh;
+  margin: 1vh 0.72vw;
+  padding: 0 1.4vw;
+  text-align: left;
+  background: #25354b;
+  border-radius: 0.9vw;
+}
+input {
+  cursor: text;
+}
+aside {
+  position: absolute;
+  right: 5vw;
+  top: 14vh;
+  max-width: 54vw;
+  background: #111d31;
+  padding: 1vw;
+  border-radius: 1vw;
+}
+aside:empty,
+.ambient section,
+.ambient header,
+.ambient aside {
+  display: none;
+}
+.ambient main {
+  background: rgba(6, 12, 25, 0.16);
+}
+.ambient #clock {
+  margin-top: 55vh;
+}
+.sand .tile,
+.sand .row {
+  background: #694939;
+}
+.midnight .tile,
+.midnight .row {
+  background: #19172c;
+}
+.contrast main,
+.contrast button {
+  background: black;
+  color: white;
+}
+.contrast button {
+  border: 2px solid white;
+}
+.contrast button:focus {
+  background: #ffed88;
+  color: black;
+}
+.quiet button,
+.quiet #items > * {
+  transition: none;
+  animation: none;
+  transform: none;
+}
+.enter {
+  animation: appear 0.16s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.5vw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.library #items {
+  height: 40vh;
+}
+.library #clock,
+.library #date {
+  display: none;
+}
+.library main {
+  background: linear-gradient(rgba(5, 12, 24, 0.45), #06101e);
+}
+nav input {
+  width: 29vw;
+  height: 6vh;
+}
+#items button:focus {
+  z-index: 1;
+}
+.tile svg {
+  width: 7vh;
+  height: 7vh;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tile[data-kind="tube"] {
+  background: linear-gradient(125deg, #cf3147, #8c152d);
+}
+.tile[data-kind="tube"] svg {
+  fill: white;
+  stroke: none;
+}
+.contrast .tile[data-kind="tube"] {
+  background: #000;
+  color: white;
+}
+#caption,
+#weather {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+#weather {
+  max-width: 63vw;
+}
